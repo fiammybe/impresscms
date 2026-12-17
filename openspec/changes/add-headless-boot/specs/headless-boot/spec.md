@@ -41,6 +41,13 @@ A fatal error raised by the core SHALL end the process with exit status 1, in he
 - **WHEN** a web request cannot connect to the database
 - **THEN** the visitor sees the same error page as before this change
 
+### Requirement: Errors reach the PHP error log
+When `icms_core_Logger` handles an uncaught exception or an `E_USER_ERROR`, it SHALL also write the message, file, line and stack trace to PHP's error log with `error_log()`, in every mode, so that tools reading the log (such as Slingshot's `last_error`) see errors that the page only shows inline or hides. When the durable event log (`ICMS_LOG_FILE`) is available, it MAY write there instead.
+
+#### Scenario: Uncaught exception on a page
+- **WHEN** a page that includes `mainfile.php` throws an exception that nothing catches
+- **THEN** the PHP error log contains the exception message and its stack trace, and the page output is the same as before this change
+
 ### Requirement: No session in headless mode
 In headless mode the core SHALL NOT start a PHP session and SHALL NOT read, write or delete rows in the session table. `$_SESSION` SHALL be an empty array, `icms::$session` SHALL be `null` and `icms::$user` SHALL be `null` after boot.
 
