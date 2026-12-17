@@ -2,7 +2,8 @@
 
 - [ ] 1.1 `icms_core_Logger::handleError()`: end the `E_USER_ERROR` branch with `exit(1)`; in headless mode write the message and backtrace as plain text to STDERR
 - [ ] 1.2 `include/common.php`: give the "autoloader not found" and "trust path not writable" exits status 1; in headless mode print the message without HTML to STDERR
-- [ ] 1.3 Check that the web output of these errors is byte-for-byte unchanged
+- [ ] 1.3 `icms_core_Logger::handleException()` and the `E_USER_ERROR` branch: write message, file, line and trace with `error_log()` before rendering
+- [ ] 1.4 Check that the web output of these errors is byte-for-byte unchanged
 
 ## 2. Headless mode
 

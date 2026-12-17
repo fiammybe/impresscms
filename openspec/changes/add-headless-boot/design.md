@@ -1,6 +1,6 @@
 ## Context
 
-See proposal.md for the motivation. Facts from the headless boot spike (December 2026, against an installed 2.0.x site, PHP 8.3, MariaDB):
+See proposal.md for the motivation. Facts from the headless boot spike (December 2026, against an installed 2.1 development site, PHP 8.3, MariaDB):
 
 - Including `mainfile.php` from the CLI boots the site in about 20 ms when `$_SERVER` has `HTTP_HOST`, `REQUEST_METHOD`, `REQUEST_URI`, `SCRIPT_NAME`, `QUERY_STRING` and `REMOTE_ADDR`.
 - `include/common.php` `die()`s with an HTML page when the autoloader is missing or the trust path is not writable. `icms_core_Logger::handleError()` echoes an HTML page and calls `exit()` for `E_USER_ERROR`, which `icms_db_Factory` raises when the database is unreachable. All of these end with exit status 0.
@@ -46,7 +46,10 @@ Missing keys are filled from `XOOPS_URL` (`HTTP_HOST`, `SERVER_NAME`, `HTTPS`), 
 ### 7. `isAdmin()` keyed by user and module
 The static buffer becomes `$buffer[$uid][$module_id]`. An unsaved user object (uid 0, groups set by the caller) is not buffered, because its groups can change.
 
-### 8. PHP versions: the core pins 7.4, Slingshot is added locally
+### 8. Uncaught exceptions also go to PHP's error log
+`Logger::handleException()` and the `E_USER_ERROR` branch call `error_log()` with the message, location and trace, before they render anything. Slingshot's MVP tested this gap: a `RuntimeException` thrown on a page that includes `mainfile.php` answered HTTP 200 with the error inline and left no line in the dev-server log, while the same exception in a plain PHP file did. The durable event log (`feat/durable-event-log`) is the long-term home for these entries; `error_log()` is the small fix that works on every site today.
+
+### 9. PHP versions: the core pins 7.4, Slingshot is added locally
 The core keeps `"php": ">=7.4 <8.5"` and the platform pin `7.4.33` in `htdocs/composer.json`, so `composer install` from the repository resolves the same dependencies as today. Slingshot requires PHP 8.3 and is installed on a development site only:
 
 ```
@@ -67,7 +70,7 @@ On an installed site `htdocs/composer.json` already points `vendor-dir` to the t
 
 ## Migration Plan
 
-All changes are additive or bug fixes on the 2.0.x line. Slingshot detects headless support by checking `method_exists('icms', 'setUser')` after the include, and falls back to its spike workarounds on older cores.
+All changes are additive or bug fixes, so they can also be backported to 2.0.x. Slingshot detects headless support by checking `method_exists('icms', 'setUser')` after the include, and falls back to its spike workarounds on older cores.
 
 ## Open Questions
 
