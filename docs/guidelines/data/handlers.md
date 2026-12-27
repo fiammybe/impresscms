@@ -24,7 +24,7 @@ Current state on this branch (see "Counts in Why sections" in the README):
 | `xoops_gethandler(` | 2 | 1 |
 | `xoops_getmodulehandler(` | 0 | 0 |
 
-Both functions cache one instance per handler, so all code shares the same handler and its object cache. `icms::handler()` resolves `<name>Handler` or `<name>_Handler` through the autoloader. `icms_getModuleHandler()` resolves `mod_<dirname>_<Name>Handler` for IPF modules and falls back to the module's `class/` folder for older modules. Creating a handler with `new` bypasses that cache and ties the code to the constructor signature.
+Both functions cache one instance per handler, so all code shares the same handler and its object cache. `icms::handler()` resolves `<name>Handler` or `<name>_Handler` through the autoloader. Its argument must therefore be the old class name without `_Handler`: `icms::handler('icms_member')` returns an `Icms\Member\Handler`, but a name in the `Icms\` namespace such as `'Icms\Member'` is not found. `icms_getModuleHandler()` resolves `mod_<dirname>_<Name>Handler` for IPF modules and falls back to the module's `class/` folder for older modules. Creating a handler with `new` bypasses that cache and ties the code to the constructor signature.
 
 The core is already consistent here; the rule mainly protects against XOOPS-era examples, which use `xoops_gethandler()`.
 

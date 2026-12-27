@@ -90,6 +90,10 @@ Repository facts (structure, build, workflows) remain in `.github/copilot-instru
 ### 8. Modules follow the same convention in their own repository
 Modules use `docs/guidelines/<area>/<topic>.md` in their own repository, outside the folder they distribute, with the same format. Their `applies_to` patterns usually start with `modules/<dirname>/`, so their details load only when an agent works in that module. The core repository describes this in the README and has nothing to implement for it. The system module's rules are ordinary core topics, because the system module ships with the core.
 
+### 9. Topics use the class names that work on 2.0 and 2.1
+ImpressCMS 2.1 moved the core library to the `Icms\` namespace and kept the `icms_*` names as aliases. The drafts keep the `icms_*` names in their rules and examples, because these work on both versions and in modules that support both. `docs/guidelines/README.md` explains this once, and a topic adds the new name only where it differs in more than its separators (`icms_ipf_Object` is `Icms\Ipf\Entity`). Which name new code should use is a rule, so it is listed with its options in `php-features` for the core team to decide.
+*Alternative:* `Icms\` names in all topics, which would settle that question without a decision and give module authors examples that fail on 2.0.
+
 ## Risks / Trade-offs
 
 - [Decisions take a long time, and agents meanwhile get nothing] → The drafts are useful to people right away. Slingshot can show `proposed` topics to people (never to agents). Prioritise the topics with the most inconsistency: database access, template variables, object model.

@@ -17,7 +17,7 @@
 
 - [x] 3.1 Add the workflow `.github/workflows/guidelines.yml`, triggered by pull requests that change `docs/guidelines/**` or `bin/check-guidelines`. It runs the script on `docs/guidelines/` and on the fixtures (valid must pass, each invalid must fail)
 - [x] 3.2 Add `.github/CODEOWNERS` with `docs/guidelines/ <core-team handle>` (confirm the handle with the core team)
-- [ ] 3.3 Ask a maintainer to require code-owner review in the branch protection of `2.0.x` (a repository setting, not part of the diff)
+- [ ] 3.3 Ask a maintainer to require code-owner review in the branch protection of every branch that holds the guidelines, starting with `main` (a repository setting, not part of the diff)
 
 ## 4. Initial topic drafts
 
@@ -51,3 +51,10 @@ For each topic: status `proposed`, a `summary` with the proposed rule, `applies_
 - [x] 6.3 Describe revising a decided topic in place, and the lazy-consensus decision with a 7-day objection period, in the spec and the README
 - [x] 6.4 Update `bin/check-guidelines`: accept `decisions` and `deprecates`, require `decisions` for `decided` and `legacy-allowed`, report the old `decision` field with a pointer to `decisions`
 - [x] 6.5 Update the fixtures (valid set with two decisions and `deprecates`; invalid cases `decision-field-renamed`, `decisions-not-list`, `decisions-duplicate`, `deprecates-not-list`) and run `bin/fixtures/guidelines/run.sh`
+
+## 7. Alignment with the 2.1 code base
+
+- [x] 7.1 Correct the statements in the drafts that no longer hold since the core library moved to the `Icms\` namespace: `object-model`, `handlers` and `php-features`
+- [x] 7.2 Explain the two class names and the updated counting rule in the README, and list the options for class names in new code in `php-features`
+- [x] 7.3 Replace the leftover `decision` field name in the "Proposed topic" scenario of the spec
+- [x] 7.4 Run `bin/check-guidelines`, the fixtures and `openspec validate add-ai-guidelines`, and repeat the package check of 5.1 on the result

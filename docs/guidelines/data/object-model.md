@@ -30,13 +30,14 @@ Model new persistent data as an `icms_ipf_Object` subclass with an `icms_ipf_Han
 ## Why
 Current state on this branch (see "Counts in Why sections" in the README):
 
-| Pattern | Classes |
-|---|---|
-| `extends icms_core_Object` | 17 |
-| `extends icms_core_ObjectHandler` | 17 |
-| `extends icms_ipf_Object` | 12 |
-| `extends icms_ipf_Handler` | 12 |
-| references to `XoopsObject` | 5 (in 4 files) |
+| Direct subclasses of | Name in the `Icms\` namespace | Classes |
+|---|---|---|
+| `icms_core_Object` | `Icms\Core\Entity` | 18 |
+| `icms_core_ObjectHandler` | `Icms\Core\EntityHandler` | 18 |
+| `icms_ipf_Object` | `Icms\Ipf\Entity` | 12 |
+| `icms_ipf_Handler` | `Icms\Ipf\Handler` | 12 |
+
+In 2.1 the `Object` classes were renamed to `Entity`; the old names are aliases of the same classes. `icms_ipf_Object` is itself one of the subclasses of `icms_core_Object`, and the same goes for the handlers. `XoopsObject` only occurs in comments of three language files.
 
 The IPF (ImpressCMS Persistable Framework) gives an object its storage, forms (`getForm()`), admin tables (`icms_ipf_view_Table`), permissions and SEO support from one field definition. `icms_core_Object` only holds variables, so every class built on it needs a hand-written handler with its own SQL. The older core classes (users, groups, modules, configuration) are still built on `icms_core_Object`; this rule does not ask to convert them.
 

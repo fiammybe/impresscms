@@ -84,7 +84,7 @@ A topic with status `decided` or `legacy-allowed` SHALL have a `decisions` field
 
 #### Scenario: Proposed topic
 - **WHEN** a topic has `status: proposed`
-- **THEN** it is valid without a `decision` field, and tools that pass rules to AI agents ignore it
+- **THEN** it is valid without a `decisions` field, and tools that pass rules to AI agents ignore it
 
 ### Requirement: Revising a decided topic
 A decision SHALL remain open to revision, because best practices change as the PHP ecosystem evolves. A `decided` or `legacy-allowed` topic SHALL be revised in place: a revision that changes the rule, the `summary`, the `Do / Don't` patterns, `deprecates` or the status SHALL go through the same decision process as the first decision, and its pull request SHALL add the link to the new decision at the top of `decisions`. Earlier links SHALL stay in the list, so that the history of the rule can be read from the file. A revision that only corrects wording, examples or counts in `Why`, without changing what the rule asks, needs no new decision.

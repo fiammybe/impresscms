@@ -73,7 +73,11 @@ Run `php bin/check-guidelines` to validate the files. The same check runs on eve
 
 ### Counts in Why sections
 
-Several topics describe the current state of the core with numbers. Unless a topic says otherwise, these count the occurrences of a pattern in the git-tracked `.php` files (or `.html` templates) under `htdocs/`, leaving out the bundled third-party libraries in `htdocs/libraries/` (everything except `icms/` and `icms.php`) and `htdocs/editors/`. They show the state of the branch when the topic was written, so they go stale; they are there to show the size of a problem, not to be kept exact.
+Several topics describe the current state of the core with numbers. Unless a topic says otherwise, these count the occurrences of a pattern in the git-tracked `.php` files (or `.html` templates) under `htdocs/`, leaving out the unit tests in `htdocs/tests/`, the bundled third-party libraries in `htdocs/libraries/` (everything except `Icms/`, `icms.php` and `Autoloader.php`) and `htdocs/editors/`. A count of a core class includes both of its names (see "Class names in topics"). They show the state of the branch when the topic was written, so they go stale; they are there to show the size of a problem, not to be kept exact.
+
+### Class names in topics
+
+Since 2.1 the core classes live in the `Icms\` namespace, for example `Icms\Ipf\Entity`. Their old names, such as `icms_ipf_Object`, are aliases of the same classes (`htdocs/libraries/Icms/aliases.php`). Topics use the old names, because those work on both 2.0 and 2.1. A topic adds the new name where it is not simply the old one with other separators. Which name new code should use is an open point in the topic `php-features`.
 
 ## How AI agents use this
 
